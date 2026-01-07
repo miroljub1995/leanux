@@ -1,0 +1,40 @@
+#!/bin/sh
+# =============================================================================
+# LeanUX Initramfs Init Script
+# =============================================================================
+# This is the first userspace process (PID 1) executed by the kernel.
+# 
+# IMPORTANT: We have NO external commands (no mount, ls, cat, etc.)
+# Only dash shell builtins are available.
+#
+# The kernel is configured with CONFIG_DEVTMPFS_MOUNT=y which auto-mounts
+# /dev. For /proc and /sys, we rely on kernel command line or they stay
+# unmounted (shell still works).
+# =============================================================================
+
+# Print banner using only builtins
+echo ""
+echo "======================================"
+echo "  LeanUX - Linux From Scratch"
+echo "======================================"
+echo ""
+echo "Welcome! You are now in a minimal shell."
+echo ""
+echo "This system has:"
+echo "  - dash shell (sh)"
+echo "  - Shell builtins only (echo, cd, pwd, exit, read, test, etc.)"
+echo "  - Kernel modules in /lib/modules/"
+echo ""
+echo "No external commands (ls, cat, mount) are available yet."
+echo "Add busybox to get 300+ utilities."
+echo ""
+echo "Type 'exit' to trigger kernel panic (reboot)."
+echo "======================================"
+echo ""
+
+# Execute shell as PID 1
+exec /bin/sh
+
+# If shell exits, we're in trouble
+echo "Shell exited! Kernel panic imminent..."
+
